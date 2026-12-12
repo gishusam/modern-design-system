@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Define interface colors as semantic tokens in `src/styles.css` and consume those tokens in route styles; this keeps the light palette consistent and safely adjustable.
