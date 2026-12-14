@@ -78,7 +78,7 @@
 
 :root {
   --radius: 0.625rem;
-  --font-ui: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  --font-ui: "Avenir Next", "Segoe UI", sans-serif;
   --font-editorial: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --background: oklch(0.973 0.005 95.1);
   --foreground: oklch(0.263 0.034 250.9);

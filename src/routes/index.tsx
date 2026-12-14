@@ -38,12 +38,12 @@ const arrivalPeriods = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Principal overview | School Operations" },
+      { title: "Principal overview | ElimuOps" },
       {
         name: "description",
         content: "A calm, clear overview of school operations for principals.",
       },
-      { property: "og:title", content: "Principal overview | School Operations" },
+      { property: "og:title", content: "Principal overview | ElimuOps" },
       {
         property: "og:description",
         content: "A calm, clear overview of school operations for principals.",
@@ -61,7 +61,7 @@ function Index() {
       <div className="school-frame">
         <aside className="school-sidebar" aria-label="School workspace navigation">
           <div className="school-wordmark">
-            <span className="school-wordmark__name">School Operations</span>
+            <span className="school-wordmark__name">ElimuOps</span>
             <span className="school-wordmark__descriptor">Institutional workspace</span>
           </div>
 
@@ -167,7 +167,7 @@ function Index() {
                   A considered view of today’s operations and the details that need attention.
                 </p>
               </div>
-              <div className="school-date-stamp">Saturday · 12 December 2026</div>
+              <div className="school-date-stamp">Sunday · 13 December 2026</div>
             </div>
 
             <div className="school-demo-notice" role="note">

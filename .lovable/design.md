@@ -17,10 +17,11 @@ Create an original institutional interface with the structured navigation of Lin
 - Keep hierarchy calm: one clear page title, small tracked section labels, and bronze used sparingly.
 - Default to light mode. Keep corners crisp and shallow; avoid gradients, ornamental shadows, oversized rounded cards, and card grids that do not clarify relationships.
 - Use persistent, structured navigation on desktop and a compact, usable navigation treatment on narrow screens.
+- Brand the platform as **ElimuOps** in the wordmark, page metadata, and other staff-facing app identity.
 
 ## Product presentation
 
 - Use the school brief's operational language and distinguish receipts from billed fees.
 - Treat missing attendance scans as “not recorded,” never as confirmed absences; keep unmarked lessons neutral.
 - Synthetic examples must be explicitly identified as demo data. Never present invented records as live school data.
-- Keep the product name configurable until the school owner chooses one.
+- Keep ElimuOps branding consistent while distinguishing the software name from each school's own name.
