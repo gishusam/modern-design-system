@@ -12,10 +12,11 @@ import {
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
-type ActiveSection = "overview" | "finance";
+type ActiveSection = "overview" | "students" | "finance";
 
 export function SchoolSidebar({ activeSection }: { activeSection: ActiveSection }) {
   const isOverview = activeSection === "overview";
+  const isStudents = activeSection === "students";
   const isFinance = activeSection === "finance";
 
   return (
@@ -46,7 +47,16 @@ export function SchoolSidebar({ activeSection }: { activeSection: ActiveSection 
             </span>
             <span>Overview</span>
           </Link>
-          <PreviewLink icon={UsersRound} label="Students" />
+          <Link
+            aria-current={isStudents ? "page" : undefined}
+            className={`school-nav-link ${isStudents ? "is-current" : ""}`}
+            to="/students"
+          >
+            <span className="school-nav-link__icon">
+              <UsersRound aria-hidden="true" size={16} strokeWidth={1.7} />
+            </span>
+            <span>Students</span>
+          </Link>
           <PreviewLink icon={ScanLine} label="Attendance" />
           <PreviewLink icon={BookOpenCheck} label="Teachers" />
           <Link
@@ -75,7 +85,9 @@ export function SchoolSidebar({ activeSection }: { activeSection: ActiveSection 
           <span>Workspace guide</span>
         </div>
         <div className="sidebar-user">
-          <span aria-hidden="true" className="sidebar-user__avatar">P</span>
+          <span aria-hidden="true" className="sidebar-user__avatar">
+            P
+          </span>
           <div>
             <div className="sidebar-user__name">Principal view</div>
             <div className="sidebar-user__role">School administrator</div>
@@ -86,13 +98,7 @@ export function SchoolSidebar({ activeSection }: { activeSection: ActiveSection 
   );
 }
 
-function PreviewLink({
-  icon: Icon,
-  label,
-}: {
-  icon: typeof UsersRound;
-  label: string;
-}) {
+function PreviewLink({ icon: Icon, label }: { icon: typeof UsersRound; label: string }) {
   return (
     <button
       aria-label={`${label}, preview only`}

@@ -1050,3 +1050,595 @@
     flex-direction: column;
   }
 }
+
+/* Student Management workspace */
+.school-breadcrumb__link {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+
+.school-breadcrumb__link:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.students-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.students-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.students-form-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.students-form-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.students-form-pill:hover {
+  border-color: color-mix(in oklab, var(--bronze) 65%, var(--border));
+}
+
+.students-form-pill.is-active {
+  border-color: var(--bronze);
+  background: color-mix(in oklab, var(--bronze-soft) 52%, var(--card));
+}
+
+.students-form-pill__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.students-form-pill__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+.students-form-pill__count {
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--foreground);
+}
+
+.students-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.students-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.students-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.students-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.students-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in oklab, var(--bronze) 40%, var(--border));
+  border-left: 2px solid var(--bronze);
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--bronze-soft) 42%, var(--card));
+  font-size: 12px;
+  color: var(--foreground);
+}
+
+.students-table-wrap {
+  overflow-x: auto;
+}
+
+.students-table th:last-child,
+.students-table td:last-child {
+  text-align: right;
+}
+
+.students-adm-link {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.students-adm-link:hover {
+  color: color-mix(in oklab, var(--bronze) 75%, var(--foreground));
+  text-decoration: underline;
+}
+
+.students-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.students-avatar {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--bronze) 45%, var(--border));
+  border-radius: 50%;
+  background: var(--bronze-soft);
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: 11px;
+}
+
+.students-name-link {
+  font-weight: 560;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.students-name-link:hover {
+  text-decoration: underline;
+}
+
+.students-subtext {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.students-status-badge {
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+}
+
+.students-status-badge.is-active {
+  border-color: color-mix(in oklab, var(--bronze) 42%, var(--border));
+  background: color-mix(in oklab, var(--bronze-soft) 58%, var(--card));
+  color: var(--foreground);
+}
+
+.students-status-badge.is-leave {
+  border-color: var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.students-status-badge.is-transferred {
+  border-color: color-mix(in oklab, var(--destructive) 35%, var(--border));
+  background: color-mix(in oklab, var(--destructive) 10%, var(--card));
+  color: var(--destructive);
+}
+
+.students-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.students-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 44px 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.students-empty-state h3 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+
+.students-empty-state p {
+  margin: 0 0 8px;
+  max-width: 360px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.students-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.students-pagination__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.students-pagination__info strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.students-pagination__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.students-page-btn {
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.students-page-btn:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklab, var(--bronze) 60%, var(--border));
+}
+
+.students-page-btn.is-current {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.students-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.students-back-link:hover {
+  color: var(--foreground);
+}
+
+.student-profile-monogram {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--bronze) 50%, var(--border));
+  border-radius: 50%;
+  background: var(--bronze-soft);
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: 20px;
+}
+
+.student-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.student-detail-item dt {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.student-detail-item dd {
+  margin: 4px 0 0;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* QR Student ID Card */
+.student-id-preview-stage {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.student-id-card {
+  width: 100%;
+  max-width: 410px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.student-id-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  border-bottom: 2px solid var(--bronze);
+}
+
+.student-id-card__brand {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.student-id-card__school {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--sidebar-foreground) 70%, transparent);
+}
+
+.student-id-card__term {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.student-id-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.student-id-card__avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.student-id-card__monogram {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--bronze) 50%, var(--border));
+  border-radius: 50%;
+  background: var(--bronze-soft);
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: 16px;
+}
+
+.student-id-card__adm {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 650;
+  color: color-mix(in oklab, var(--bronze) 82%, var(--foreground));
+}
+
+.student-id-card__name {
+  margin: 2px 0 0;
+  font-family: var(--font-editorial);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+
+.student-id-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+}
+
+.student-id-card__meta dt {
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.student-id-card__meta dd {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 560;
+  color: var(--foreground);
+}
+
+.student-id-card__qr-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.student-qr-svg {
+  display: block;
+}
+
+.student-id-card__qr-caption {
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.student-id-card__footer,
+.student-id-card__back-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--muted);
+  font-size: 9px;
+  color: var(--muted-foreground);
+}
+
+.student-id-card__back-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.student-id-card__field-label {
+  display: block;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.student-id-card__field-value {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.student-id-card__field-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 980px) {
+  .students-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .students-metrics .school-metric:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .students-metrics .school-metric:nth-child(4) {
+    border-top: 1px solid var(--border);
+  }
+
+  .students-form-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .students-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .students-metrics .school-metric:nth-child(n) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .students-form-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .student-detail-grid,
+  .student-id-card__body,
+  .student-id-card__back-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .school-sidebar,
+  .school-topbar,
+  .students-back-link,
+  .students-heading-actions,
+  .school-demo-notice,
+  .school-bottom-note {
+    display: none !important;
+  }
+
+  .school-frame {
+    display: block;
+  }
+
+  .student-id-card {
+    break-inside: avoid;
+    border-color: #182635;
+  }
+}
