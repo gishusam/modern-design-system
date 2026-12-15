@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Define interface colors as semantic tokens in `src/styles.css` and consume those tokens in route styles; this keeps the light palette consistent and safely adjustable.
+- Give each major school workspace a TanStack file route so it has a stable, directly linkable URL and can grow independently.

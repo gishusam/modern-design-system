@@ -3,31 +3,11 @@ import {
   AlertCircle,
   BookOpenCheck,
   CalendarDays,
-  ChartNoAxesCombined,
   ChevronRight,
-  CircleHelp,
-  ClipboardList,
   GraduationCap,
-  LayoutDashboard,
-  ScanLine,
-  Settings2,
-  UsersRound,
   WalletCards,
 } from "lucide-react";
-
-const workspaceLinks = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Students", icon: UsersRound, active: false },
-  { label: "Attendance", icon: ScanLine, active: false },
-  { label: "Teachers", icon: BookOpenCheck, active: false },
-  { label: "Finance", icon: WalletCards, active: false },
-  { label: "Examinations", icon: ChartNoAxesCombined, active: false },
-];
-
-const administrationLinks = [
-  { label: "Staff & access", icon: ClipboardList },
-  { label: "School settings", icon: Settings2 },
-];
+import { SchoolSidebar } from "@/components/school-sidebar";
 
 const arrivalPeriods = [
   { period: "6:30–7:00", arrivals: "84", late: "0", width: "18%" },
@@ -59,85 +39,7 @@ function Index() {
   return (
     <div className="school-app">
       <div className="school-frame">
-        <aside className="school-sidebar" aria-label="School workspace navigation">
-          <div className="school-wordmark">
-            <span className="school-wordmark__name">ElimuOps</span>
-            <span className="school-wordmark__descriptor">Institutional workspace</span>
-          </div>
-
-          <div className="school-switcher" aria-label="Current school: Demo School">
-            <div className="school-switcher__copy">
-              <span className="school-switcher__eyebrow">School workspace</span>
-              <span className="school-switcher__name">Demo School</span>
-            </div>
-            <ChevronRight aria-hidden="true" size={14} />
-          </div>
-
-          <nav className="school-nav" aria-label="Main navigation">
-            <div className="school-nav__group">
-              <span className="sidebar-section-label">Workspace</span>
-              {workspaceLinks.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    aria-current={item.active ? "page" : undefined}
-                    aria-label={item.active ? item.label : `${item.label}, preview only`}
-                    className={`school-nav-link ${item.active ? "is-current" : "is-preview"}`}
-                    disabled={!item.active}
-                    key={item.label}
-                    title={item.active ? undefined : "Module navigation is not active in this preview"}
-                    type="button"
-                  >
-                    <span className="school-nav-link__icon">
-                      <Icon aria-hidden="true" size={16} strokeWidth={1.7} />
-                    </span>
-                    <span>{item.label}</span>
-                    {!item.active && <span className="school-nav-link__status">Preview</span>}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="school-nav__group">
-              <span className="sidebar-section-label">Administration</span>
-              {administrationLinks.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    aria-label={`${item.label}, preview only`}
-                    className="school-nav-link is-preview"
-                    disabled
-                    key={item.label}
-                    title="Module navigation is not active in this preview"
-                    type="button"
-                  >
-                    <span className="school-nav-link__icon">
-                      <Icon aria-hidden="true" size={16} strokeWidth={1.7} />
-                    </span>
-                    <span>{item.label}</span>
-                    <span className="school-nav-link__status">Preview</span>
-                  </button>
-                );
-              })}
-            </div>
-          </nav>
-
-          <div className="school-sidebar__footer">
-            <div className="sidebar-help">
-              <CircleHelp aria-hidden="true" size={15} strokeWidth={1.7} />
-              <span>Workspace guide</span>
-            </div>
-            <div className="sidebar-user">
-              <span aria-hidden="true" className="sidebar-user__avatar">
-                P
-              </span>
-              <div>
-                <div className="sidebar-user__name">Principal view</div>
-                <div className="sidebar-user__role">School administrator</div>
-              </div>
-            </div>
-          </div>
-        </aside>
+        <SchoolSidebar activeSection="overview" />
 
         <main className="school-main">
           <header className="school-topbar">
@@ -353,7 +255,7 @@ function Index() {
                   </div>
                   <div className="school-unmatched-row">
                     <span><strong>4 unmatched transactions</strong> · KES 76,500</span>
-                    <span className="school-unmatched-row__status">Needs review</span>
+                    <Link className="finance-inline-link" to="/finance">Open finance <ChevronRight aria-hidden="true" size={13} /></Link>
                   </div>
                 </div>
               </article>
