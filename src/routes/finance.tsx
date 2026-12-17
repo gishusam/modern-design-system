@@ -24,6 +24,15 @@ const unmatchedTransactions = [
   { reference: "DEMO-TXN-0829", reason: "Reversal needs review", amount: "15,000", date: "10 Dec" },
 ];
 
+const weeklyReceipts = [
+  { week: "Wk 1", amount: "4.9m", share: "54" },
+  { week: "Wk 2", amount: "5.2m", share: "57" },
+  { week: "Wk 3", amount: "5.0m", share: "55" },
+  { week: "Wk 4", amount: "6.3m", share: "69" },
+  { week: "Wk 5", amount: "7.1m", share: "78" },
+  { week: "Wk 6", amount: "9.1m", share: "100" },
+];
+
 const recentReceipts = [
   { reference: "DEMO-TXN-0852", account: "DEMO-0142", date: "13 Dec", amount: "28,000", status: "Allocated" },
   { reference: "DEMO-TXN-0849", account: "DEMO-0316", date: "13 Dec", amount: "15,500", status: "Allocated" },
@@ -82,7 +91,7 @@ function FinancePage() {
                   Billed fees, allocated receipts, account balances, and funds needing review.
                 </p>
               </div>
-              <div className="school-date-stamp">Tuesday · 15 December 2026</div>
+              <div className="school-date-stamp">Wednesday · 16 December 2026</div>
             </div>
 
             <div className="school-demo-notice" role="note">
@@ -117,7 +126,7 @@ function FinancePage() {
                 <div className="school-metric">
                   <div className="school-metric__label">Unmatched funds</div>
                   <div className="school-metric__value">76,500</div>
-                  <div className="school-metric__detail">4 transactions · not allocated</div>
+                  <div className="school-metric__detail">3 transactions · not allocated</div>
                 </div>
               </div>
             </section>
@@ -177,6 +186,22 @@ function FinancePage() {
                       <span />
                     </span>
                   </div>
+
+                  <div className="finance-trend-heading">
+                    <span>Allocated receipts · KES</span>
+                    <span>Past six weeks · demo</span>
+                  </div>
+                  <ol aria-label="Weekly allocated receipts, in millions of Kenyan shillings" className="finance-trend-list">
+                    {weeklyReceipts.map((week) => (
+                      <li key={week.week}>
+                        <span className="finance-trend-list__value">{week.amount}</span>
+                        <span aria-hidden="true" className="finance-trend-list__track">
+                          <span style={{ height: `${week.share}%` }} />
+                        </span>
+                        <span className="finance-trend-list__week">{week.week}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </article>
 

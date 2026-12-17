@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   AlertCircle,
   BookOpenCheck,
@@ -69,7 +69,7 @@ function Index() {
                   A considered view of today’s operations and the details that need attention.
                 </p>
               </div>
-              <div className="school-date-stamp">Sunday · 13 December 2026</div>
+              <div className="school-date-stamp">Wednesday · 16 December 2026</div>
             </div>
 
             <div className="school-demo-notice" role="note">
@@ -254,7 +254,7 @@ function Index() {
                     </div>
                   </div>
                   <div className="school-unmatched-row">
-                    <span><strong>4 unmatched transactions</strong> · KES 76,500</span>
+                    <span><strong>3 unmatched transactions</strong> · KES 76,500</span>
                     <Link className="finance-inline-link" to="/finance">Open finance <ChevronRight aria-hidden="true" size={13} /></Link>
                   </div>
                 </div>
